@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kestrel</title>
+  <link rel="icon" href="/static/kestrel.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/static/app.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body>
+  <div class="shell" id="shell">
+    <nav class="rail" aria-label="Main">
+      <a class="wordmark" href="#/queue" aria-label="Kestrel home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/static/kestrel.svg#mark"/></svg>
+        <span>Kestrel</span>
+      </a>
+      <ul class="rail-links">
+        <li><a href="#/queue" data-nav="queue"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 5h14M3 10h14M3 15h9"/></svg><span>Alerts</span></a></li>
+        <li><a href="#/intel" data-nav="intel"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><span>Intel</span></a></li>
+        <li><a href="#/hunt" data-nav="hunt"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 2v4M10 14v4M2 10h4M14 10h4"/><circle cx="10" cy="10" r="4"/></svg><span>Hunt</span></a></li>
+        <li><a href="#/cases" data-nav="cases"><svg aria-hidden="true" viewBox="0 0 20 20"><rect x="3" y="5" width="14" height="11" rx="1.5"/><path d="M7 5V3.5h6V5"/></svg><span>Cases</span></a></li>
+        <li><a href="#/approvals" data-nav="approvals"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9"/></svg><span>Approvals</span><b class="badge" id="approvals-badge" hidden></b></a></li>
+        <li><a href="#/status" data-nav="status"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M2 10h4l2-5 4 10 2-5h4"/></svg><span>Status</span></a></li>
+      </ul>
+      <button class="rail-agent" id="agent-toggle" type="button" aria-controls="agent" aria-expanded="true">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><use href="/static/kestrel.svg#mark"/></svg>
+        <span>Ask Kestrel</span>
+      </button>
+    </nav>
+
+    <main class="workspace" id="view" tabindex="-1" aria-live="polite"></main>
+
+    <aside class="agent" id="agent" aria-label="Kestrel assistant"></aside>
+  </div>
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+  <dialog class="dialog" id="dialog"></dialog>
+</body>
+</html>

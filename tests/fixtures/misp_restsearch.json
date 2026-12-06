@@ -1,0 +1,22 @@
+{
+  "response": {
+    "Attribute": [
+      {
+        "id": "1001", "event_id": "42", "type": "ip-dst", "category": "Network activity",
+        "to_ids": true, "value": "91.92.93.94", "timestamp": "1764979200",
+        "first_seen": null, "last_seen": null, "comment": "C2 server",
+        "Event": {"id": "42", "info": "APT campaign targeting finance", "threat_level_id": "1",
+                  "Tag": [{"name": "tlp:amber"},
+                          {"name": "misp-galaxy:threat-actor=\"Sofacy\""},
+                          {"name": "misp-galaxy:mitre-attack-pattern=\"Application Layer Protocol - T1071\""}]},
+        "Tag": [{"name": "misp-galaxy:malpedia=\"Cobalt Strike\""}, {"name": "c2"}]
+      },
+      {
+        "id": "1002", "event_id": "57", "type": "ip-dst", "category": "Network activity",
+        "to_ids": false, "value": "91.92.93.94", "timestamp": "1700000000",
+        "comment": "", "Event": {"id": "57", "info": "Scanning activity", "threat_level_id": "3"},
+        "Tag": []
+      }
+    ]
+  }
+}

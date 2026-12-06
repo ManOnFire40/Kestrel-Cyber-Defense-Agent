@@ -1,0 +1,15 @@
+title: Office application starts a shell
+id: 660ccbd8-b1e2-4d46-b056-685650abee20
+status: experimental
+description: Word, Excel or PowerPoint launching a command shell or script host, typical of malicious documents.
+tags: [attack.execution, attack.t1204.002]
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  parent:
+    ParentImage|endswith: ['\winword.exe', '\excel.exe', '\powerpnt.exe']
+  child:
+    Image|endswith: ['\cmd.exe', '\powershell.exe', '\wscript.exe', '\cscript.exe', '\mshta.exe']
+  condition: parent and child
+level: high

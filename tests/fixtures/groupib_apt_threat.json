@@ -1,0 +1,13 @@
+{
+  "count": 1,
+  "items": [
+    {
+      "id": "abc123", "title": "Sofacy targets banks in the region",
+      "threatActor": {"id": "ta1", "name": "APT28"},
+      "malwareList": [{"id": "m1", "name": "X-Agent"}],
+      "evaluation": {"credibility": 90, "severity": "red", "tlp": "amber"},
+      "mitreMatrix": [{"attackPattern": "T1566.001", "attackTactic": "initial-access"}],
+      "dateFirstSeen": "2026-10-01T00:00:00+00:00", "dateLastSeen": "2026-11-20T00:00:00+00:00"
+    }
+  ]
+}

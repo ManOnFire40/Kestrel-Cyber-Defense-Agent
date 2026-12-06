@@ -1,0 +1,6 @@
+[
+  {"apiPath": "apt/threat", "count": 1, "label": "APT threats"},
+  {"apiPath": "suspicious_ip/scanner", "count": 1, "label": "Scanners"},
+  {"apiPath": "compromised/account_group", "count": 3, "label": "Compromised accounts"},
+  {"apiPath": "malware/cnc", "count": 0, "label": "C&C"}
+]

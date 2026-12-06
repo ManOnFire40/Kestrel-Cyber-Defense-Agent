@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kestrel"
+version = "0.2.0"
+description = "Kestrel - local-first, vendor-agnostic cyber defense assistant"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = [
+  "httpx>=0.27",
+  "pydantic>=2.6",
+  "pyyaml>=6",
+  "sqlalchemy>=2.0",
+  "keyring>=24",
+  "jsonschema>=4.21",
+  "fastapi>=0.110",
+  "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+postgres = ["psycopg[binary]>=3.1"]
+sigma = [
+  "pysigma>=0.11",
+  "pysigma-backend-splunk>=1.1",
+  "pySigma-backend-QRadar-AQL>=0.3",
+]
+
+[project.scripts]
+kestrel = "kestrel.cli:main"
+
+# Third-party connectors register here, e.g. in their own pyproject:
+# [project.entry-points."kestrel.connectors"]
+# opencti = "kestrel_opencti:OpenCTIConnector"
+
+[tool.setuptools.packages.find]
+include = ["kestrel*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,83 @@
+# One entry per tool/server ("instance"). Several instances of the same type
+# are fine (e.g. two MISP servers). Secrets are NAMES in the OS credential
+# store; set values with:  kestrel secrets set <name>
+
+connectors:
+  - id: misp-main
+    type: misp
+    enabled: false
+    settings:
+      base_url: https://misp.corp.local
+      verify_tls: true
+      limit: 50
+      include_warninglists: true
+      # external: false   # MISP is on your network by default
+    secrets:
+      api_key: misp-main/api_key
+
+  - id: groupib
+    type: groupib
+    enabled: false
+    settings:
+      base_url: https://tap.group-ib.com/api/v2/
+      username: you@yourcompany.com     # portal login email
+      limit: 10
+      collections: []                   # empty = all granted collections
+      exclude_collections: [compromised/]
+      # external: true    # cloud service: internal IOCs are never sent
+    secrets:
+      api_key: groupib/api_key
+
+  # ---- SIEM ---------------------------------------------------------------
+  - id: splunk-es
+    type: splunk
+    enabled: false
+    settings:
+      base_url: https://splunk-sh.corp.local:8089   # search head management port
+      verify_tls: true
+      enterprise_security: true
+      es_version: auto            # auto, 7 or 8
+      max_results: 1000
+      allow_updates: false        # true lets approved actions change notable status
+    secrets:
+      token: splunk-es/token      # Splunk authentication token (Bearer)
+
+  - id: qradar
+    type: qradar
+    enabled: false
+    settings:
+      base_url: https://qradar-console.corp.local
+      api_version: "20.0"         # match your QRadar version
+      verify_tls: true
+      max_results: 1000
+      allow_updates: false        # true lets approved actions add notes / close offenses
+      closing_reason_id:          # needed to close offenses
+    secrets:
+      token: qradar/token         # authorized service token (SEC header)
+
+  # ---- EDR: one entry per KATA/KEDR deployment ----------------------------
+  - id: kata-75
+    type: kata
+    enabled: false
+    settings:
+      base_url: https://kata-cn.corp.local:443
+      version: "7.5"              # 7.0, 7.1, 7.5 or 8.0. On 8.0 only detections work (no EDR API).
+      external_system_id: kestrel # the external system ID registered in KATA
+      client_cert: C:/Kestrel/certs/kata-75.crt
+      client_key: C:/Kestrel/certs/kata-75.key
+      key_password_secret:        # secret NAME if the key is encrypted
+      verify_tls: true
+      allow_response: false       # true lets approved actions isolate hosts / block files
+      max_isolation_s: 86400
+    secrets: {}
+
+  - id: kata-8
+    type: kata
+    enabled: false
+    settings:
+      base_url: https://kata8-cn.corp.local:443
+      version: "8.0"
+      external_system_id: kestrel
+      client_cert: C:/Kestrel/certs/kata-8.crt
+      client_key: C:/Kestrel/certs/kata-8.key
+    secrets: {}

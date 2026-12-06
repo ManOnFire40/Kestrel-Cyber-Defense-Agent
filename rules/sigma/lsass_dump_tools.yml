@@ -1,0 +1,15 @@
+title: Process dump of LSASS by command line
+id: 36400edb-fe26-4828-8875-c54d57f86a16
+status: experimental
+description: Command lines that dump LSASS memory with common built-in or admin tools.
+tags: [attack.credential-access, attack.t1003.001]
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  comsvcs:
+    CommandLine|contains|all: ['comsvcs', 'MiniDump']
+  procdump:
+    CommandLine|contains|all: ['-ma', 'lsass']
+  condition: comsvcs or procdump
+level: high

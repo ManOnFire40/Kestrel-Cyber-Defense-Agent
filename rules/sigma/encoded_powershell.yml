@@ -1,0 +1,15 @@
+title: PowerShell with encoded command
+id: 784037ec-a57d-494b-8fd7-370e6b092a3b
+status: experimental
+description: PowerShell started with an encoded command line, often used to hide payloads.
+tags: [attack.execution, attack.t1059.001, attack.defense-evasion, attack.t1027]
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  image:
+    Image|endswith: ['\powershell.exe', '\pwsh.exe']
+  flags:
+    CommandLine|contains: [' -enc ', ' -encodedcommand ', ' -ec ']
+  condition: image and flags
+level: medium

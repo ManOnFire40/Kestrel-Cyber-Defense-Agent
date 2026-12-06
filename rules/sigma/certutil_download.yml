@@ -1,0 +1,15 @@
+title: Certutil used to download a file
+id: 8167a222-3d2e-47fc-ad55-46a3cb850eb6
+status: experimental
+description: certutil.exe with urlcache/split flags, a common living-off-the-land download method.
+tags: [attack.command-and-control, attack.t1105]
+logsource:
+  product: windows
+  category: process_creation
+detection:
+  image:
+    Image|endswith: '\certutil.exe'
+  flags:
+    CommandLine|contains: ['urlcache', ' -split ', ' /split ']
+  condition: image and flags
+level: high

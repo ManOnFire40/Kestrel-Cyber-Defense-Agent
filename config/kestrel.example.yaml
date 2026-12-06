@@ -1,0 +1,56 @@
+# Kestrel main configuration. Copied to config/kestrel.yaml by `kestrel init`.
+
+storage:
+  # Leave url empty for SQLite in data_dir. To move to a database server later:
+  #   url: postgresql+psycopg://kestrel@db-host/kestrel   (pip install -e .[postgres])
+  url:
+  # Any of these can point to another drive or a NAS when you upgrade storage.
+  data_dir: data
+  cases_dir: cases
+  logs_dir: logs
+
+network:
+  # Kestrel refuses to connect to any host not listed here.
+  # Wildcards allowed: "*.corp.local". Optional port: "misp.corp.local:8443".
+  egress_allowlist:
+    - 127.0.0.1
+    - localhost
+    # - misp.corp.local
+    # - tap.group-ib.com
+  # Path to your internal CA certificate (PEM) instead of turning TLS off.
+  ca_bundle:
+  # Your own domains. Indicators under these, and private IPs, are never sent
+  # to external (cloud) threat-intel services.
+  internal_domains: []
+    # e.g. [corp.local, example.com]
+
+llm:
+  # Local model only. Ollama default address shown. Off until you set it up.
+  enabled: false
+  base_url: http://127.0.0.1:11434/v1
+  fast_model:       # routing and short tasks; pick with `kestrel eval`
+  reasoning_model:  # main agent model, e.g. a ~27B model (docs/HARDWARE.md)
+  api_key_secret:
+  timeout_s: 300
+  max_context_tokens: 32768   # set to what your model and GPU allow (see docs/HARDWARE.md)
+
+agent:
+  # The agent only PROPOSES response actions. A person approves them in the UI
+  # or with `kestrel actions approve`.
+  confirm_searches: true     # ask before each SIEM search the agent wants to run
+  max_steps: 15              # tool calls per question
+  max_search_results: 500
+  tool_result_chars: 8000    # how much of each tool result the model sees
+  action_ttl_hours: 24       # unapproved proposals expire after this
+  temperature: 0.1
+
+scoring:
+  source_weights:   # by connector type
+    misp: 1.0
+    groupib: 1.0
+  half_life_days: 180
+  min_decay: 0.3
+  corroboration_bonus: 10
+  malicious_threshold: 70
+  suspicious_threshold: 40
+  cache_ttl_hours: 24
