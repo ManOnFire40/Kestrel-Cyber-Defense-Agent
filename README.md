@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo/kestrel-logo.svg" alt="Kestrel" width="320"></p>
+
 # Kestrel
 
 Local-first, vendor-agnostic cyber defense assistant for detection, incident
@@ -25,25 +27,25 @@ It was tested only with mocked vendor APIs and a scripted model (`pytest`, 83 te
 
 ## Commands
 
-| Command | What it does |
-|---|---|
-| `kestrel init` | Creates `config\kestrel.yaml`, `config\connectors.yaml`, `data\`, `cases\`, `logs\` |
-| `kestrel secrets set NAME` / `check` | Stores credentials in Windows Credential Manager / shows what's missing |
-| `kestrel connectors list` / `test` | Lists connectors with their capabilities and health-checks them |
-| `kestrel ui` | Starts the web UI on `http://127.0.0.1:8765` and opens your browser |
-| `kestrel chat [--mode ir] [--case KES-2026-0001]` | Interactive session with the agent |
-| `kestrel ask "question"` | One question to the agent |
-| `kestrel triage splunk-es <alert-id>` | AI triage of one alert |
-| `kestrel hunt "hypothesis"` | AI-assisted hunt |
-| `kestrel alerts [--hours 24]` | Recent alerts from every SIEM and EDR |
-| `kestrel search splunk-es "index=... "` | Runs a native query on one SIEM |
-| `kestrel translate rules\sigma\encoded_powershell.yml --lang spl` | Sigma to SPL or AQL |
-| `kestrel enrich 1.2.3.4 evil[.]com <hash>` / `-f report.txt` | Indicator lookup and scoring |
-| `kestrel case new/list/show/status/report` | Case management |
-| `kestrel actions list/approve/reject` | Review what the agent proposed |
-| `kestrel eval --model <name>` | Scores a local model on `evals\*.yaml` |
-| `kestrel llm test` | Checks the local model server |
-| `kestrel audit verify` | Checks the tamper-evident audit log |
+| Command                                                             | What it does                                                                                 |
+| ------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `kestrel init`                                                    | Creates`config\kestrel.yaml`, `config\connectors.yaml`, `data\`, `cases\`, `logs\` |
+| `kestrel secrets set NAME` / `check`                            | Stores credentials in Windows Credential Manager / shows what's missing                      |
+| `kestrel connectors list` / `test`                              | Lists connectors with their capabilities and health-checks them                              |
+| `kestrel ui`                                                      | Starts the web UI on`http://127.0.0.1:8765` and opens your browser                         |
+| `kestrel chat [--mode ir] [--case KES-2026-0001]`                 | Interactive session with the agent                                                           |
+| `kestrel ask "question"`                                          | One question to the agent                                                                    |
+| `kestrel triage splunk-es <alert-id>`                             | AI triage of one alert                                                                       |
+| `kestrel hunt "hypothesis"`                                       | AI-assisted hunt                                                                             |
+| `kestrel alerts [--hours 24]`                                     | Recent alerts from every SIEM and EDR                                                        |
+| `kestrel search splunk-es "index=... "`                           | Runs a native query on one SIEM                                                              |
+| `kestrel translate rules\sigma\encoded_powershell.yml --lang spl` | Sigma to SPL or AQL                                                                          |
+| `kestrel enrich 1.2.3.4 evil[.]com <hash>` / `-f report.txt`    | Indicator lookup and scoring                                                                 |
+| `kestrel case new/list/show/status/report`                        | Case management                                                                              |
+| `kestrel actions list/approve/reject`                             | Review what the agent proposed                                                               |
+| `kestrel eval --model <name>`                                     | Scores a local model on`evals\*.yaml`                                                      |
+| `kestrel llm test`                                                | Checks the local model server                                                                |
+| `kestrel audit verify`                                            | Checks the tamper-evident audit log                                                          |
 
 ## Setup on the new machine (Windows)
 
@@ -51,7 +53,7 @@ Needs Python 3.10 or newer (`py --version`) and a local model server (Ollama or 
 see `docs\HARDWARE.md`).
 
 ```powershell
-cd "D:\My Tools\Kestrel"
+cd "project path\Kestrel"
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -e ".[dev,sigma]"
@@ -76,13 +78,13 @@ Then:
 
 ### Service accounts to create
 
-| Tool | What Kestrel needs |
-|---|---|
-| Splunk ES | Authentication token for a user that can search the needed indexes and the `notable` macro. `edit_notable_events` only if you enable updates |
-| QRadar | Authorized service token with Ariel search and offense read. Offense write only if you enable updates |
-| KATA/KEDR | An external system registered in KATA with a client certificate (PEM cert + key) |
-| MISP | API key of a read-only user (sightings need a user that can add them) |
-| Group-IB | Portal email and API token |
+| Tool      | What Kestrel needs                                                                                                                              |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
+| Splunk ES | Authentication token for a user that can search the needed indexes and the`notable` macro. `edit_notable_events` only if you enable updates |
+| QRadar    | Authorized service token with Ariel search and offense read. Offense write only if you enable updates                                           |
+| KATA/KEDR | An external system registered in KATA with a client certificate (PEM cert + key)                                                                |
+| MISP      | API key of a read-only user (sightings need a user that can add them)                                                                           |
+| Group-IB  | Portal email and API token                                                                                                                      |
 
 ## Safety built in
 
