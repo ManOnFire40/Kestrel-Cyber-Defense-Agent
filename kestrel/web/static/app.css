@@ -1,25 +1,25 @@
 /* Kestrel UI
-   Black and green: near-black surfaces with a faint green cast, one signal green.
-   Green belongs to Kestrel (the assistant) and to primary actions only.
+   Dark navy and gray: navy page, blue-gray panels, gray text, one bright blue.
+   Bright blue belongs to Kestrel (the assistant) and to primary actions only.
    Severity is shown by tail bars (how many are filled) first, colour second. */
 
 :root {
-  --slate: #040706;       /* page: black */
-  --wing: #0b110e;        /* panels */
-  --wing-up: #121c17;     /* raised, hover */
-  --bar: #1f3028;         /* lines */
-  --down: #e2eee7;        /* text */
-  --down-dim: #97ab9f;    /* secondary text */
-  --down-faint: #62766b;  /* tertiary */
-  --cere: #2ee67f;        /* signal green: Kestrel + primary action */
-  --cere-ink: #02130a;
+  --slate: #0a1633;       /* page: dark navy */
+  --wing: #1a2132;        /* panels: gray with a navy tint */
+  --wing-up: #1f293c;     /* raised, hover */
+  --bar: #323d50;         /* lines: gray */
+  --down: #e4e7ec;        /* text: light gray */
+  --down-dim: #a3abb8;    /* secondary text */
+  --down-faint: #6f7889;  /* tertiary */
+  --cere: #6aa5ff;        /* bright blue: Kestrel + primary action */
+  --cere-ink: #06142b;
 
   --sev-critical: #ff5b5b;
   --sev-high: #ff9446;
-  --sev-medium: #7fb2d9;
+  --sev-medium: #d9b84f;
   --sev-low: #8a97a3;
   --sev-info: #5d6a77;
-  --ok: #7fd9a4;
+  --ok: #6cc08b;
   --bad: #ff5b5b;
 
   --font-display: "Bahnschrift", "DIN Alternate", "Arial Narrow", sans-serif;
@@ -190,7 +190,7 @@ table.grid { width: 100%; border-collapse: collapse; font-size: var(--t-sm); }
   text-align: left; font-weight: 600; color: var(--down-dim); padding: .5rem .75rem;
   border-bottom: 1px solid var(--bar); position: sticky; top: 0; background: var(--wing);
 }
-.grid td { padding: .5rem .75rem; border-bottom: 1px solid #1a2a22; vertical-align: top; }
+.grid td { padding: .5rem .75rem; border-bottom: 1px solid #253045; vertical-align: top; }
 .grid tbody tr { cursor: pointer; }
 .grid tbody tr:hover { background: var(--wing-up); }
 .grid tbody tr[aria-selected="true"] { background: var(--wing-up); box-shadow: inset 3px 0 var(--down); }
@@ -231,14 +231,14 @@ pre.block {
 .cti-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); margin-bottom: var(--gap); }
 .cti-summary .panel h3 { color: var(--down-dim); font-weight: 600; font-size: var(--t-sm); }
 .tally { list-style: none; margin: 0; padding: 0; font-size: var(--t-sm); }
-.tally li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border-bottom: 1px solid #1a2a22; }
+.tally li { display: flex; justify-content: space-between; gap: 1rem; padding: .2rem 0; border-bottom: 1px solid #253045; }
 .tally li:last-child { border: 0; }
 
 /* ---------- hunt ---------- */
 .hunt { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: var(--gap); align-items: start; }
 .library { max-height: calc(100vh - 10rem); overflow: auto; }
 .library button {
-  display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #1a2a22;
+  display: block; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid #253045;
   padding: .55rem .2rem; cursor: pointer; color: var(--down);
 }
 .library button:hover { background: var(--wing-up); }

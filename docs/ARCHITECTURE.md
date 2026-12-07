@@ -398,4 +398,4 @@ P1 and P2 line up with the next pieces you mentioned (IOC enrichment from MISP/G
 - A random token per start is put in the link it opens (`#token=`), kept in session storage, and sent on every API call.
 - Strict Content Security Policy. Every value from alerts, logs and intel is rendered as text, never HTML.
 
-**Design.** Black and green: near-black surfaces with a faint green cast, and one signal green (#2EE67F) used only for Kestrel itself and primary actions. Severity is drawn as bars. The only animation is the logo pulsing while the agent works. Logo: a K whose upper arm is a kestrel's wing (`assets/logo/`).
+**Design.** Dark navy and gray: navy page, gray panels and text, and one bright blue (#6AA5FF) used only for Kestrel itself and primary actions. Severity is drawn as bars. The only animation is the logo pulsing while the agent works. Logo: a K whose upper arm is a kestrel's wing (`assets/logo/`).
